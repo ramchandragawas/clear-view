@@ -1,0 +1,148 @@
+.not-found-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: var(--bg-secondary);
+  transition: background-color 0.3s ease;
+}
+
+.not-found-content {
+  text-align: center;
+  max-width: 600px;
+}
+
+.error-illustration {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.glasses-icon {
+  font-size: 120px;
+  color: var(--accent-primary);
+  opacity: 0.3;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.error-code {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 100px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary, #d4af37) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.not-found-content h1 {
+  font-size: 36px;
+  color: var(--text-primary);
+  margin-bottom: 15px;
+}
+
+.not-found-content > p {
+  font-size: 18px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.not-found-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 50px;
+}
+
+.not-found-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.not-found-actions .btn-primary {
+  background: var(--accent-primary);
+  color: #fff;
+}
+
+.not-found-actions .btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(30, 64, 175, 0.4);
+  opacity: 0.9;
+}
+
+.not-found-actions .btn-outline {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+}
+
+.not-found-actions .btn-outline:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.quick-links {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.3s ease;
+}
+
+.quick-links h3 {
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.links-grid a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.links-grid a:hover {
+  background: var(--bg-secondary);
+}
+
+@media (max-width: 480px) {
+  .error-code {
+    font-size: 70px;
+  }
+
+  .glasses-icon {
+    font-size: 80px;
+  }
+
+  .not-found-content h1 {
+    font-size: 28px;
+  }
+
+  .links-grid {
+    grid-template-columns: 1fr;
+  }
+}

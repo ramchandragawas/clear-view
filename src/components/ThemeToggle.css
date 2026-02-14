@@ -1,0 +1,77 @@
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-track {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  background: linear-gradient(135deg, #0f4c81 0%, #0d9488 100%);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  transition: background 0.3s ease;
+}
+
+[data-theme="dark"] .toggle-track {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.toggle-thumb {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  left: 3px;
+}
+
+.toggle-thumb.dark {
+  transform: translateX(30px);
+  background: #0f172a;
+  color: #ffc107;
+}
+
+.toggle-thumb.light {
+  color: #ff9800;
+}
+
+.toggle-thumb svg {
+  font-size: 14px;
+}
+
+.toggle-icon {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  z-index: 0;
+}
+
+.toggle-icon.sun {
+  color: #ffc107;
+}
+
+.toggle-icon.moon {
+  color: #e0e0e0;
+}
+
+/* Hover effect */
+.theme-toggle:hover .toggle-track {
+  box-shadow: 0 0 15px rgba(13, 148, 136, 0.4);
+}
+
+[data-theme="dark"] .theme-toggle:hover .toggle-track {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}

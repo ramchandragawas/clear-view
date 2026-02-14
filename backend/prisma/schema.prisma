@@ -1,0 +1,62 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id                      String        @id @default(uuid())
+  name                    String
+  email                   String        @unique
+  phone                   String
+  newsletterSubscribed    Boolean       @default(false)
+  newsletterSubscribedAt  DateTime?
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+  source                  String        // "appointment", "newsletter", "both"
+  
+  appointments            Appointment[]
+  
+  @@index([email])
+  @@map("customers")
+}
+
+model Appointment {
+  id              String    @id @default(uuid())
+  customerId      String
+  service         String    // eye-exam, contact-lens, frame-selection, etc.
+  preferredDate   DateTime
+  message         String?   @db.Text
+  status          String    @default("pending") // pending, confirmed, completed, cancelled
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  confirmedAt     DateTime?
+  completedAt     DateTime?
+  
+  customer        Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  
+  @@index([customerId])
+  @@index([status])
+  @@index([preferredDate])
+  @@map("appointments")
+}
+
+model NewsletterSubscriber {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  discountCode      String    @unique
+  discountClaimed   Boolean   @default(false)
+  unsubscribed      Boolean   @default(false)
+  subscribedAt      DateTime  @default(now())
+  unsubscribedAt    DateTime?
+  source            String    @default("popup")
+  
+  @@index([email])
+  @@map("newsletter_subscribers")
+}
